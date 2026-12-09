@@ -105,3 +105,16 @@ def test_success_clears_throttle(client, make_user):
 
     for _ in range(throttle.LIMIT - 1):
         assert login(client, "zoie", "nope").status_code == 401
+
+
+def test_set_password_logs_out_everywhere(client, db, make_user):
+    from app.services.auth import set_password
+
+    user = make_user("zoie")
+    assert login(client, "zoie").status_code == 204
+
+    set_password(db, user, "a-much-longer-password")
+
+    assert client.get("/api/me").status_code == 401
+    assert login(client, "zoie").status_code == 401
+    assert login(client, "zoie", "a-much-longer-password").status_code == 204

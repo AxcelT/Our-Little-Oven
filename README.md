@@ -27,6 +27,7 @@ There's no sign-up. Make an account from `backend/` (it asks for the password):
 
 ```bash
 python -m app.cli add-user axcel --role admin
+python -m app.cli set-password axcel   # logs them out everywhere
 ```
 
 Tests: `pytest` from `backend/`. They need Postgres running and use their own
