@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -18,6 +18,12 @@ DUMMY_HASH = hasher.hash("not-a-real-password")
 
 def hash_password(password: str) -> str:
     return hasher.hash(password)
+
+
+def set_password(db: Session, user: User, password: str) -> None:
+    user.password_hash = hash_password(password)
+    db.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
+    db.commit()
 
 
 def verify_password(password_hash: str, password: str) -> bool:
