@@ -25,3 +25,6 @@ def require_role(*roles: Role):
         return user
 
     return check
+
+
+require_writer = require_role(Role.ADMIN, Role.MEMBER)
